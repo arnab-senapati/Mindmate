@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>MindMate AI – Mental Health Companion</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ═══════════════ LANDING ═══════════════ -->
+<div id="page-landing">
+  <nav class="nav">
+    <a class="nav-logo" href="#">
+      <div class="logo-orb">🌸</div> MindMate
+    </a>
+    <ul class="nav-links">
+      <li><a onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">Features</a></li>
+      <li><a onclick="document.getElementById('moods').scrollIntoView({behavior:'smooth'})">Mood Tracker</a></li>
+      <li><a onclick="openJournal()">Journal</a></li>
+    </ul>
+    <button class="btn-nav" onclick="openChat()">Talk Now — It's Free</button>
+  </nav>
+
+  <section class="hero">
+    <div>
+      <div class="hero-tag">✦ AI-Powered Mental Health Companion</div>
+      <h1>You don't have to carry it <em>alone</em>.</h1>
+      <p>MindMate listens without judgment, responds with empathy, and walks beside you through stress, anxiety, and everything in between. Available anytime, completely private.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="openChat()">Start Talking →</button>
+        <button class="btn-ghost" onclick="openBreathing()">🌿 Calm Me Down</button>
+        
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="badge-float top-left">🧘 Calm listener mode</div>
+      <div class="chat-preview-card">
+        <div class="chat-preview-header">
+          <div class="ai-avatar">🌸</div>
+          <div class="ai-name-block">
+            <strong>MindMate</strong>
+            <small>● Always here for you</small>
+          </div>
+          <div class="online-dot"></div>
+        </div>
+        <div class="preview-msg">
+          <div class="preview-bubble ai">I'm really glad you reached out. You don't have to go through this alone. 💜</div>
+        </div>
+        <div class="preview-msg user">
+          <div class="preview-bubble user">I've been feeling overwhelmed and anxious lately...</div>
+        </div>
+        <div class="mood-chips">
+          <span style="font-size:0.75rem;color:var(--text-soft);font-weight:500;">How are you feeling?</span>
+          <span class="mood-chip calm">😌 Calm</span>
+          <span class="mood-chip anxious">😰 Anxious</span>
+          <span class="mood-chip tired">😴 Tired</span>
+          <span class="mood-chip happy">😊 Happy</span>
+        </div>
+      </div>
+      <div class="badge-float bottom-right">🔒 100% private & anonymous</div>
+    </div>
+  </section>
+
+  <!-- ── DAILY QUOTE ── -->
+  <div class="quote-section">
+    <div style="text-align:center;">
+      <div class="quote-label">✦ Thought of the Day</div>
+    </div>
+    <div class="quote-card">
+      <div class="quote-inner">
+        <span class="quote-sparkle">🌸</span>
+        <p class="quote-text" id="quote-text">You are allowed to rest.</p>
+        <div class="quote-divider"></div>
+        <p class="quote-author" id="quote-author">— Daily Affirmation</p>
+        <div class="quote-dots" id="quote-dots"></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="features" id="features">
+    <div class="section-header">
+      <div class="section-tag">✦ Core Features</div>
+      <h2>Everything you need to feel supported</h2>
+      <p>A complete emotional wellness toolkit, thoughtfully designed around your needs.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card"><div class="feature-icon" style="background:var(--lavender-light)">💬</div><h3>Empathetic AI Chat</h3><p>Context-aware, emotionally sensitive conversations that feel like talking to a caring friend.</p></div>
+      <div class="feature-card"><div class="feature-icon" style="background:var(--blush-light)">🎭</div><h3>Emotion Detection</h3><p>Real-time detection of sadness, anxiety, stress, and loneliness — every response tuned to what you need.</p></div>
+      <div class="feature-card"><div class="feature-icon" style="background:var(--sage-light)">🎤</div><h3>Voice Conversations</h3><p>Speak naturally using your microphone. MindMate listens, understands, and responds warmly.</p></div>
+      <div class="feature-card" style="cursor:pointer" onclick="openJournal()"><div class="feature-icon" style="background:#FEF8E7">📓</div><h3>Mood Journal</h3><p>Write daily mood entries, track emotions over time, and build self-awareness through reflection.</p></div>
+      <div class="feature-card" style="cursor:pointer" onclick="openBreathing()"><div class="feature-icon" style="background:var(--sage-light)">🌿</div><h3>Breathing Exercises</h3><p>Guided calm-down sessions with animated breathing circles to ease anxiety in real time.</p></div>
+      <div class="feature-card"><div class="feature-icon" style="background:var(--blush-light)">🛡️</div><h3>Always Safe</h3><p>Anonymous sessions, no sensitive data storage, crisis detection, and emergency support suggestions.</p></div>
+    </div>
+  </section>
+
+  <section class="moods-section" id="moods">
+    <div class="section-header">
+      <div class="section-tag">✦ Mood Tracker</div>
+      <h2>Track your emotional journey</h2>
+      <p>Understand your patterns and celebrate progress — one day at a time.</p>
+    </div>
+    <div class="mood-tracker-demo">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;">
+        <div><div style="font-size:0.85rem;font-weight:600;">This Week</div><div style="font-size:0.78rem;color:var(--text-soft);">May 4 – May 10, 2026</div></div>
+        <div style="display:flex;gap:1rem;">
+          <div style="text-align:center;"><div style="font-size:1.4rem;font-weight:600;color:var(--lavender);">6.4</div><div style="font-size:0.7rem;color:var(--text-soft);">Avg Mood</div></div>
+          <div style="text-align:center;"><div style="font-size:1.4rem;font-weight:600;color:var(--sage);">5</div><div style="font-size:0.7rem;color:var(--text-soft);">Days Logged</div></div>
+        </div>
+      </div>
+      <div class="mood-week">
+        <div class="mood-day" style="background:#E4F4EC;border-color:transparent"><div class="day-label">Mon</div><div class="day-emoji">😌</div><div class="day-score" style="color:var(--sage)">7</div></div>
+        <div class="mood-day" style="background:#FDEEF1;border-color:transparent"><div class="day-label">Tue</div><div class="day-emoji">😟</div><div class="day-score" style="color:#C0697A">4</div></div>
+        <div class="mood-day" style="background:#EDE9FF;border-color:transparent"><div class="day-label">Wed</div><div class="day-emoji">😐</div><div class="day-score" style="color:var(--lavender)">6</div></div>
+        <div class="mood-day" style="background:#FEF8E7;border-color:transparent"><div class="day-label">Thu</div><div class="day-emoji">😊</div><div class="day-score" style="color:#9A7020">8</div></div>
+        <div class="mood-day" style="background:#EDE9FF;border-color:transparent"><div class="day-label">Fri</div><div class="day-emoji">😴</div><div class="day-score" style="color:var(--lavender)">5</div></div>
+        <div class="mood-day"><div class="day-label">Sat</div><div class="day-emoji" style="opacity:0.3">＋</div><div class="day-score" style="color:var(--text-soft)">—</div></div>
+        <div class="mood-day" style="background:var(--lavender-light);border-color:var(--lavender)"><div class="day-label" style="color:var(--lavender)">Sun</div><div class="day-emoji">🌸</div><div class="day-score" style="color:var(--lavender)">Today</div></div>
+      </div>
+      <div style="background:var(--lavender-light);border-radius:var(--radius-sm);padding:1rem;">
+        <div style="font-size:0.82rem;font-weight:600;color:var(--lavender);margin-bottom:0.3rem;">Your week in summary</div>
+        <div style="font-size:0.82rem;color:var(--text-mid);">You had a tough Tuesday but bounced back on Thursday. Your resilience is showing — talk to MindMate to explore what made the difference.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <h2>Ready to feel <em>better</em>?</h2>
+    <p>Start a free, anonymous conversation with MindMate right now. No sign-up needed.</p>
+    <button class="btn-primary" onclick="openChat()" style="font-size:1.05rem;padding:1rem 2.5rem;">Begin Your Conversation →</button>
+    <div style="margin-top:1.5rem;font-size:0.78rem;color:rgba(255,255,255,0.4);">This is not a replacement for professional medical or psychological treatment.</div>
+  </section>
+</div>
+
+<!-- ═══════════════ CHAT PAGE ═══════════════ -->
+<div id="page-chat" style="display:none;height:100vh;flex-direction:column;">
+  <div class="chat-topbar">
+    <div class="chat-topbar-left">
+      <button class="back-btn" onclick="closeChatPage()">←</button>
+      <div class="ai-avatar" style="width:38px;height:38px;font-size:1rem;">🌸</div>
+      <div class="chat-ai-info"><h3>MindMate</h3><small>● Here for you, always</small></div>
+    </div>
+    <div class="chat-topbar-right">
+      <button class="calm-btn-topbar" onclick="openBreathing()">🌿 Calm Me Down</button>
+      <button class="journal-btn-topbar" onclick="openJournal()">📓 Journal</button>
+      <button class="persona-chip active" onclick="setPersona(this,'Friend')">🤝 Friend</button>
+      <button class="persona-chip" onclick="setPersona(this,'Coach')">💪 Coach</button>
+      <button class="persona-chip" onclick="setPersona(this,'Listener')">🌿 Listener</button>
+      <button class="persona-chip" onclick="setPersona(this,'Therapist')">🧠 Therapist</button>
+    </div>
+  </div>
+
+  <div class="chat-messages" id="chat-messages">
+    <div class="msg-time">Today, just now</div>
+    <div class="msg-row">
+      <div class="msg-avatar ai">🌸</div>
+      <div><div class="msg-bubble ai">Hi there, I'm so glad you're here. I'm MindMate — your safe space to talk about anything. How are you feeling today?</div></div>
+    </div>
+  </div>
+
+  <div class="typing-indicator" id="typing-indicator">
+    <div class="msg-avatar ai">🌸</div>
+    <div class="typing-dots">
+      <div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>
+    </div>
+  </div>
+
+  <div class="chat-input-area">
+    <div class="mood-quick-btns">
+      <span style="font-size:0.75rem;color:var(--text-soft);align-self:center;">Quick share:</span>
+      <button class="mood-quick-btn" onclick="quickSend(this)">😌 Feeling calm</button>
+      <button class="mood-quick-btn" onclick="quickSend(this)">😰 Feeling anxious</button>
+      <button class="mood-quick-btn" onclick="quickSend(this)">😴 Really tired</button>
+      <button class="mood-quick-btn" onclick="quickSend(this)">😢 Feeling sad</button>
+      <button class="mood-quick-btn" onclick="quickSend(this)">💬 Need to talk</button>
+    </div>
+    <div id="listening-status" class="listening-status">🎤 Listening... speak freely</div>
+    <div class="input-row">
+      <textarea class="chat-textarea" id="chat-input" placeholder="Share what's on your mind... I'm listening." rows="1" onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+      <button class="voice-btn" id="voice-btn" onclick="toggleVoiceInput()">🎤</button>
+      <button class="send-btn" id="send-btn" onclick="sendMessage()">➤</button>
+    </div>
+    <div class="disclaimer">🔒 Private and anonymous · Not a replacement for professional care</div>
+  </div>
+</div>
+
+<!-- ═══════════════ BREATHING OVERLAY ═══════════════ -->
+<div id="page-breathing" style="display:none;position:fixed;inset:0;z-index:200;background:linear-gradient(135deg,#1a1630,#2f2556,#1e3a3a);flex-direction:column;align-items:center;justify-content:center;text-align:center;color:white;">
+  <button class="breath-close" onclick="closeBreathing()">✕</button>
+  <div class="breath-title">Breathe with me</div>
+  <div class="breath-subtitle">A few slow breaths can change everything</div>
+  <div class="breath-circle-wrap">
+    <div class="breath-ring"></div>
+    <div class="breath-ring"></div>
+    <div class="breath-circle">
+      <div class="breath-phase" id="breath-phase">Ready</div>
+    </div>
+  </div>
+  <div class="breath-instruction" id="breath-instruction">Press Start when you're ready</div>
+  <div class="breath-count" id="breath-count"></div>
+  <div class="breath-progress" id="breath-progress"></div>
+  <div class="breath-controls">
+    <button class="breath-ctrl-btn start" id="breath-start-btn" onclick="startBreathing()">Start</button>
+    <button class="breath-ctrl-btn reset" onclick="resetBreathing()">Reset</button>
+  </div>
+</div>
+
+<!-- ═══════════════ JOURNAL PAGE ═══════════════ -->
+<div id="page-journal" style="display:none;min-height:100vh;flex-direction:column;background:var(--cream);">
+  <div class="journal-header">
+    <button class="back-btn" onclick="closeJournal()">←</button>
+    <div>
+      <h2>Mood Journal</h2>
+      <small>Your private emotional diary</small>
+    </div>
+  </div>
+  <div class="journal-body">
+    <div class="journal-write-card">
+      <h3>How are you feeling right now?</h3>
+      <div class="journal-mood-select" id="journal-mood-select">
+        <button class="journal-mood-btn" onclick="selectMood(this,'😌','Calm')">😌 Calm</button>
+        <button class="journal-mood-btn" onclick="selectMood(this,'😊','Happy')">😊 Happy</button>
+        <button class="journal-mood-btn" onclick="selectMood(this,'😰','Anxious')">😰 Anxious</button>
+        <button class="journal-mood-btn" onclick="selectMood(this,'😢','Sad')">😢 Sad</button>
+        <button class="journal-mood-btn" onclick="selectMood(this,'😴','Tired')">😴 Tired</button>
+        <button class="journal-mood-btn" onclick="selectMood(this,'😤','Frustrated')">😤 Frustrated</button>
+        <button class="journal-mood-btn" onclick="selectMood(this,'🌸','Grateful')">🌸 Grateful</button>
+        <button class="journal-mood-btn" onclick="selectMood(this,'🤔','Confused')">🤔 Confused</button>
+      </div>
+      <textarea class="journal-textarea" id="journal-text" placeholder="Write a few words about how you're feeling today... This is your private space."></textarea>
+      <button class="journal-save-btn" onclick="saveJournalEntry()">Save Entry</button>
+    </div>
+    <div class="journal-entries-title" id="entries-title"></div>
+    <div id="journal-entries"></div>
+  </div>
+</div>
+
+<!-- Toast notification -->
+<div class="journal-save-toast" id="journal-toast">Entry saved!</div>
+
+<script src="app.js"></script>
+</body>
+</html>
