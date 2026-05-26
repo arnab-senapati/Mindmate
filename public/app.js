@@ -2,7 +2,7 @@
 // CONFIG — point to your backend
 // In production (Vercel), change this to your Render URL
 // ═══════════════════════════════════════════════════════
-const BACKEND_URL = window.BACKEND_URL || "https://mindmate-backend.onrender.com/api/chat";
+const BACKEND_URL = window.BACKEND_URL || "https://mindmate-backend-z60c.onrender.com/api/chat";
 
 let currentPersona = "Friend";
 let conversationHistory = [];
